@@ -1,3 +1,10 @@
 .env
-olist.duckdb
-data/raw
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/*
+!data/README.md
+mlflow.db
+mlruns/
+mlartifacts/
+results/
