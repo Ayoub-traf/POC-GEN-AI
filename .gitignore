@@ -1,1 +1,3 @@
 .env
+olist.duckdb
+data/raw
