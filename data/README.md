@@ -7,6 +7,7 @@ produits, vendeurs, catégories, géolocalisation).
 - Source : Kaggle, `olistbr/brazilian-ecommerce` (compte gratuit requis)
 - Licence : CC BY-NC-SA 4.0 (usage non commercial). Les données ne sont
   donc **pas** versionnées dans ce dépôt.
+- Date de téléchargement : 30/12/2026
 
 ## Installation
 

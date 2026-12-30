@@ -2,8 +2,11 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
-data/*
-!data/README.md
+data/*                   # ignore tout dans data/
+!data/README.md          # sauf le README
+!data/raw/               # sauf le dossier raw
+data/raw/*               # mais ignore tout ce qu'il contient
+!data/raw/SHA256SUMS     # sauf le fichier d'empreintes
 mlflow.db
 mlruns/
 mlartifacts/
