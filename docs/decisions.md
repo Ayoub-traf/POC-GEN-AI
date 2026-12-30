@@ -97,7 +97,7 @@ Dernière mise à jour : 28/12/2026
     par question.
 - **Alternatives** (gardées pour l'ablation) :
   - `gpt-6.1-terra` : 10 fois plus cher, si les scores SQL sont trop faibles.
-  - `reasoning_effort` : none (avec température à 0) / low / medium.
+  - `reasoning_effort` : none / low / medium.
 - **Conséquences** :
   - (−) Pas de version datée au 23/12/2026 → nom du modèle et date
     enregistrés dans chaque run MLflow.
