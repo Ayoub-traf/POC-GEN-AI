@@ -238,6 +238,29 @@ Dernière mise à jour : 28/12/2026
   - (−) Fichiers créés avec PowerShell 5 en UTF-16 par défaut : `.env` et
     `.env.example` doivent être écrits en ASCII ou en UTF-8 sans BOM.
 
+## D12. Chargement des données : types imposés, montants en DECIMAL
+- **Contexte** : les 9 CSV Olist sont chargés dans DuckDB, qui devine les
+  types à partir d'un échantillon. Les requêtes de référence et
+  l'évaluation dépendent de ces types.
+- **Choix** : `scripts/load_data.py` recrée les 9 tables et impose les
+  types sensibles :
+  - montants (`price`, `freight_value`, `payment_value`) en `DECIMAL(10,2)` ;
+  - dates des commandes en `TIMESTAMP` ;
+  - préfixes postaux en `VARCHAR` (identifiants : `09790` ne doit pas
+    devenir `9790`).
+- **Alternatives écartées** :
+  - Laisser DuckDB deviner tous les types : correct aujourd'hui, mais un
+    changement dans un CSV pourrait modifier un type sans erreur visible.
+  - `DOUBLE` pour les montants : rapide, mais valeurs approchées
+    (0.1 + 0.2 ≠ 0.3). Le gain de vitesse est négligeable sur ~100 000 lignes.
+- **Conséquences** :
+  - (+) Sommes de montants exactes, donc comparables à une réponse attendue.
+  - (+) Une valeur incompatible avec un type imposé arrête le chargement.
+  - (+) Nombre de lignes de chaque table contrôlé avec un second lecteur CSV.
+  - (−) Les moyennes restent en `DOUBLE` : l'évaluation aura besoin d'une
+    petite tolérance.
+  - (−) Les autres colonnes gardent le type deviné par DuckDB.
+
 ## Versions figées (source : uv.lock)
 | Paquet | Version |
 |---|---|
